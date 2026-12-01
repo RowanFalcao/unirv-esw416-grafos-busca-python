@@ -22,8 +22,7 @@ Repositório do trabalho final da disciplina **Estrutura de Dados II (ESW416)** 
 ├── data/
 │   └── campus_exemplo.txt          # Grafo de exemplo (8 vértices, 11 arestas, ND)
 ├── docs/
-│   ├── figuras/                    # Gráficos comparativos gerados em PNG
-│   └── relatorio_tecnico.md        # Base estruturada do relatório técnico (até 4 páginas)
+│   └── figuras/                    # Gráficos comparativos gerados em PNG
 ├── resultados/
 │   ├── benchmarks_resultados.csv   # Dados brutos das execuções
 │   └── benchmarks_resumo.json      # Resumo com especificações do ambiente
@@ -88,4 +87,4 @@ poetry run python benchmarks/gerar_graficos.py
 - **Pesos variados ($1 \le w \le 100$):** BFS prioriza o menor número de saltos ($2$ saltos, custo $200$), enquanto Dijkstra encontra o trajeto de menor custo acumulado ($6{,}0$ em $V=1.000$ e $9{,}0$ em $V=10.000$ e $50.000$).
 - **Cadeia longa:** `DFS_Recursivo` sofre `RecursionError` a partir de $V = 1.000$ (limite padrão de $1.000$ quadros), enquanto `DFS_Iterativo`, `BFS` e `Dijkstra` concluem os $50.000$ vértices sem falhas.
 
-A análise detalhada e os gráficos completos encontram-se em [docs/relatorio_tecnico.md](docs/relatorio_tecnico.md).
+Os gráficos comparativos completos encontram-se em [docs/figuras/](docs/figuras/) e os dados brutos em [resultados/](resultados/).
