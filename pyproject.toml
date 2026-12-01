@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unirv-esw416-grafos-busca"
+version = "1.0.0"
+description = "Implementação e análise comparativa de BFS, DFS e Dijkstra em grafos ponderados positivos (ESW416 - UniRV)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Rowan Falcão" },
+]
+keywords = ["graphs", "bfs", "dfs", "dijkstra", "algorithms", "data-structures", "benchmark"]
+dependencies = []  # Núcleo livre de dependências externas (apenas biblioteca padrão)
+
+[project.optional-dependencies]
+viz = [
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+]
+
+[project.scripts]
+esw416-benchmarks = "benchmarks.run_benchmarks:main"
+
+[tool.setuptools.packages.find]
+include = ["src*", "benchmarks*"]

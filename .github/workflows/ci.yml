@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verificar compilação de sintaxe
+        run: python -m compileall -q src benchmarks tests
+
+      - name: Executar suíte de testes automatizados
+        run: python -m unittest discover -s tests -v
+
+      - name: Validar carregamento do grafo de exemplo
+        run: python -c "from src import carregar_grafo_de_arquivo; g = carregar_grafo_de_arquivo('data/campus_exemplo.txt'); assert g.total_vertices() == 8 and g.total_arestas() == 11"
