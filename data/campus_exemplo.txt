@@ -1,0 +1,14 @@
+# Metadados: V E TIPO
+8 11 ND
+# Arestas: u v peso
+CampusCentral Biblioteca 4
+CampusCentral BlocoEngenharia 2
+Biblioteca LaboratorioInfo 5
+Biblioteca Restaurante 3
+BlocoEngenharia LaboratorioInfo 1
+BlocoEngenharia CentroConvivencia 7
+LaboratorioInfo HospitalEscola 8
+Restaurante Ginasio 2
+Restaurante CentroConvivencia 4
+Ginasio HospitalEscola 3
+CentroConvivencia HospitalEscola 6
