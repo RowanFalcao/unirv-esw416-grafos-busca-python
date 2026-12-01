@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Relatório técnico local (mantido apenas fora do versionamento)
+docs/relatorio_tecnico.md
+docs/relatorio_tecnico.pdf
+docs/relatorio_tecnico.docx
