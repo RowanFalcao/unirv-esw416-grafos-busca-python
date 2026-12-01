@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import math
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from src.resultado import ResultadoCaminho
 
 
 class Grafo:
@@ -88,6 +92,29 @@ class Grafo:
     def total_arestas(self) -> int:
         """Retorna a quantidade lógica total de arestas inseridas."""
         return self._total_arestas
+
+    def bfs(self, origem: str, destino: str) -> ResultadoCaminho:
+        """Executa busca em largura (FIFO) entre origem e destino."""
+        from src.algoritmos import bfs
+
+        return bfs(self, origem, destino)
+
+    def dfs(
+        self,
+        origem: str,
+        destino: str,
+        recursivo: bool = False,
+    ) -> ResultadoCaminho:
+        """Executa busca em profundidade (LIFO) entre origem e destino."""
+        from src.algoritmos import dfs
+
+        return dfs(self, origem, destino, recursivo=recursivo)
+
+    def dijkstra(self, origem: str, destino: str) -> ResultadoCaminho:
+        """Executa o algoritmo de Dijkstra entre origem e destino."""
+        from src.algoritmos import dijkstra
+
+        return dijkstra(self, origem, destino)
 
     @staticmethod
     def _validar_vertice(vertice: str) -> str:
